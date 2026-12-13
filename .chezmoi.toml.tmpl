@@ -1,10 +1,9 @@
 {{- $email := env "EMAIL" -}}
-{{- $workstation := eq (env "WORKSTATION") "true" -}}
+{{- $devcontainer := eq (env "REMOTE_CONTAINERS") "true" -}}
+{{- $workstation := and (eq (env "WORKSTATION") "true") (not $devcontainer) -}}
 
 {{- $work := eq (env "WORK") "true" -}}
 {{- $gitlabhost := env "GITLABHOST" -}}
-
-{{- $devcontainer := eq (env "REMOTE_CONTAINERS") "true" -}}
 
 sourceDir = {{ .chezmoi.sourceDir | quote }}
 

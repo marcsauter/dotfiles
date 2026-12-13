@@ -52,8 +52,3 @@ Install [chezmoi](https://www.chezmoi.io/) and update all dotfiles in one step.
 ```shell
 sh -c "$(curl -fsLS get.chezmoi.io)" -- init --apply marcsauter
 ```
-
-
-
-delta
-glab
