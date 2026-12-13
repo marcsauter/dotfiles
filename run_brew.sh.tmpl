@@ -1,0 +1,62 @@
+#!/bin/sh
+
+echo "INFO: $0"
+
+{{ if .chezmoi.config.data.skipBrew }}
+  echo "INFO: skip brew"
+  exit 0
+{{ end -}}
+
+test -x /home/linuxbrew/.linuxbrew/bin/brew && \
+        eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)" # Linux
+test -x /opt/homebrew/bin/brew &&              \
+        eval "$(/opt/homebrew/bin/brew shellenv)"              # Darwin ARM64
+test -x /usr/local/bin/brew &&                 \
+        eval "$(/usr/local/bin/brew shellenv)"                 # Darwin AMD64
+
+# check if brew is installed
+if ! type brew > /dev/null 2>&1; then
+  echo "INFO: brew is NOT installed"
+  exit 0
+fi
+
+if test -f /home/linuxbrew/.linuxbrew/etc/ca-certificates/cert.pem; then
+  mv /home/linuxbrew/.linuxbrew/etc/ca-certificates/cert.pem /home/linuxbrew/.linuxbrew/etc/ca-certificates/cert.pem.ori
+  ln -s /etc/ssl/certs/ca-certificates.crt /home/linuxbrew/.linuxbrew/etc/ca-certificates/cert.pem
+fi
+
+# add and trust taps
+brew tap 'derailed/k9s'
+brew tap 'jesseduffield/lazygit'
+
+brew tap 'hashicorp/tap'
+brew trust 'hashicorp/tap'
+
+brew tap 'jesseduffield/lazygit'
+
+# brew tap 'terraform-linters/tap'
+# brew trust 'terraform-linters/tap'
+
+{{ if and .chezmoi.config.data.workstation .chezmoi.config.data.work -}}
+brew tap 'postfinance/tap' 'https://{{ .chezmoi.config.data.gitlabHost }}/developer-workplace/macos/homebrew-tap.git'
+brew trust 'postfinance/tap'
+{{ end -}}
+
+# update homebrew
+brew update
+
+# prepare linux because of conflicts
+{{ if eq .chezmoi.os "linux" -}}
+  brew unlink bash-completion && brew link --overwrite bash-completion
+{{ end -}}
+
+# upgrade all packages, incl. dependencies
+brew upgrade
+
+# install
+chezmoi execute-template < "{{ .chezmoi.sourceDir }}/Brewfile.tmpl" | \
+  brew bundle --file=- --no-upgrade
+
+# cleanup
+brew cleanup
+

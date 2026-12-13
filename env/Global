@@ -1,0 +1,184 @@
+export PROFILES="Global"
+
+# PATH
+export PATH="${PATH}:${HOME}/bin:/usr/local/bin:/usr/local/sbin:/usr/bin:/usr/sbin:/bin:/sbin"
+
+# standard editor
+export EDITOR=vi
+
+# history control ignoreboth (ignores duplicate and leading space commands)
+export HISTCONTROL=ignoreboth
+
+# tmux
+if [ -n "$TMUX" ]; then
+    export TERM=screen-256color
+else
+    export TERM=xterm-256color
+fi
+
+# pssh
+export PSSH_PAR=20
+export PSSH_OUTDIR=${HOME}/var/log
+
+################################################################################ 
+# aliases
+################################################################################ 
+
+alias vi='nvim'
+alias vim='nvim'
+alias less='less -X'
+alias more='less'
+alias rmhist='rm $HISTFILE && history'
+
+# Git
+alias gst='git status -s'
+alias gl='git pull'
+alias gp='git push'
+
+alias ga='git add '
+alias gd='git diff '
+alias gc='git commit -v '
+
+alias gm='git checkout main'
+alias gb='git checkout '
+alias gnb='git checkout -b '
+
+alias subgl='find . -type d -name ".git" -not -path "*/.terraform/*" | while read d; do dir=$(dirname $d); (cd $dir; echo ">>> $dir"; git pull; cd - > /dev/null 2>&1); done'
+alias subgst='find . -type d -name ".git" -not -path "*/.terraform/*" | while read d; do  dir=$(dirname $d); (cd $dir; echo ">>> $dir"; git status -s; cd - > /dev/null 2>&1); done'
+
+# tmux
+alias tmux='tmux -u'
+alias tma='tmux attach -t'
+alias tmd='tmux detach'
+alias tmk='tmux kill-session -t'
+alias tml='tmux ls'
+alias tms='tmux switch -t'
+
+# Terraform
+alias tfc='rm -rf .terraform'
+alias tfi='terraform init'
+alias tfci='rm -rf .terraform; terraform init'
+alias tfp='terraform plan'
+alias tfcp='rm -rf .terraform; terraform init && terraform plan'
+
+alias tfo='tfctl open'
+
+alias tfl='tflint --recursive --config=$(readlink -f .tflint.hcl 2>/dev/null)'
+alias tff='terraform fmt -recursive'
+
+################################################################################ 
+# functions
+################################################################################ 
+
+# git commit and push
+function git_cp() {
+    if [ $# -eq 0 ]; then
+        echo "Usage: git_cp \"commit message\"" >&2
+        exit 1
+    fi
+
+    git pull
+    git commit -v -a -m "$1"
+    git push
+}
+
+# git merge request
+# body runs in a subshell so "set -e" does not leak into the interactive shell
+function git_mr() (
+    if [ $# -eq 0 ]; then
+        echo "Usage: git_mr \"commit message\"" >&2
+        exit 1
+    fi
+
+    set -e
+
+    branch="$USER-$(uuidgen | tr 'A-Z' 'a-z' | cut -c1-8)"
+
+    git checkout -b "$branch"
+    git commit -a -m "$1"
+    git push --set-upstream origin "$branch"
+    git checkout main 
+
+    if command -v glab >/dev/null 2>&1; then
+        # Create a merge request with the commit message as title
+        if glab mr create -t "$1" --fill --push=false --yes --assignee "$USER" --source-branch "$branch" --squash-before-merge --remove-source-branch; then
+            # -D: the branch is not merged locally yet, it lives on in the MR
+            git branch -D "$branch"
+        else
+            echo "glab mr create failed: please create the merge request manually on GitLab (branch: $branch)" >&2
+        fi
+    else
+        echo "glab not found: please create the merge request manually on GitLab (branch: $branch)" >&2
+    fi
+)
+
+# Reset the development tag
+function git_reset_development_tag() {
+    git tag -d development
+    git tag development
+    git push --force origin tag development
+}
+
+# Increment the patch version and create a new tag
+function git_tag_next_patch() {
+    local latest next major minor patch
+
+    latest=$(
+        git tag --list 'v[0-9]*' \
+        --sort=-version:refname |
+        head -n1
+    )
+
+    if [[ -z "$latest" ]]; then
+        next="v0.0.1"
+    else
+        major=${latest#v}
+        IFS='.' read -r major minor patch <<< "$major"
+        next="v${major}.${minor}.$((patch + 1))"
+    fi
+
+    if git rev-parse "$next" >/dev/null 2>&1; then
+        echo "Tag $next already exists"
+        return 1
+    fi
+
+    git tag -a "$next" -m "${1:-$next}"
+    git push origin "$next"
+
+    echo "Created $next"
+}
+
+# Validate Terraform modules
+function tf_module_validate() (
+    set -e
+    terraform init -backend=false -upgrade
+    terraform validate
+    rm -rf .terraform
+)
+
+# Create a Terraform providers lock file for multiple platforms
+function tf_lockfile() {
+    terraform init -upgrade && \
+    terraform providers lock -platform=linux_amd64   \
+                             -platform=darwin_arm64  \
+                             -platform=windows_amd64 && \
+    rm -rf .terraform
+}
+
+# shell completion
+function bash_completion() {
+    if [[ -s $HOMEBREW_PREFIX/etc/profile.d/bash_completion.sh ]]; then
+        . "$HOMEBREW_PREFIX/etc/profile.d/bash_completion.sh"
+    fi
+}
+
+# watch
+function watchdir() {
+    while fswatch -x modify -r .; do
+        $@
+    done
+}
+
+
+
+

@@ -1,0 +1,92 @@
+version: "3"
+
+includes:
+  specific:
+    taskfile: ./Taskfile_{{OS}}.yml
+    flatten: true
+
+env:
+  GO_VERSION:
+    sh: go version | awk '{print $3;}'
+  PWD: '{{env "PWD"}}'
+  HOME: '{{env "HOME"}}'
+
+vars:
+  CHANGELOG_FILE: CHANGELOG.md
+  NEXT_VERSION:
+    sh: cd {{ .PWD }} && git-cliff --bumped-version --tag-pattern='^v[0-9].*' 2>/dev/null || echo "v0.1.0"
+  LOCAL_BIN: ./bin
+  LOCAL_GOLANGCI: "{{ .LOCAL_BIN }}/golangci-lint"
+  GOLANGCI_BIN:
+    sh: "if [ -x {{ .LOCAL_GOLANGCI }} ]; then echo {{ .LOCAL_GOLANGCI }}; else echo golangci-lint; fi"
+  GOLANGCI_CFG:
+    sh: "if [ -r {{ .PWD }}/.golangci.yaml ]; then echo {{ .PWD }}/.golangci.yaml; else echo {{ .HOME}}/.golangci.yaml; fi"
+
+tasks:
+  # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Lint ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  #
+  lint:
+    desc: "Lint project with golangci-lint (e.g. task lint -- --build-tags with_envtest)."
+    dir: "{{ .PWD }}"
+    cmds:
+      - "{{ .GOLANGCI_BIN }} run {{ .CLI_ARGS }}"
+
+  lint-fix:
+    desc: "Try to autofix the golangci-lint errors (e.g. task lint-fix -- --build-tags with_envtest)."
+    dir: "{{ .PWD }}"
+    cmds:
+      - "{{ .GOLANGCI_BIN }} run --fix {{ .CLI_ARGS }}"
+
+  lint-other-goos:
+    desc: Lint project for other GOOS platforms (excluding current OS).
+    dir: "{{ .PWD }}"
+    cmds:
+      - for: [darwin, linux, windows]
+        cmd: |
+          if [ "{{.ITEM}}" != "{{OS}}" ]; then
+            echo "GOOS: {{.ITEM}}"
+            GOOS={{.ITEM}} {{ .GOLANGCI_BIN }} run {{ .CLI_ARGS }}
+          fi
+        silent: true
+
+  lint-fix-other-goos:
+    desc: Try to autofix golangci-lint errors for other GOOS platforms (excluding current OS).
+    dir: "{{ .PWD }}"
+    cmds:
+      - for: [darwin, linux, windows]
+        cmd: |
+          if [ "{{.ITEM}}" != "{{OS}}" ]; then
+            echo "GOOS: {{.ITEM}}"
+            GOOS={{.ITEM}} {{ .GOLANGCI_BIN }} run --fix {{ .CLI_ARGS }}
+          fi
+        silent: true
+
+  # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Changelog ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  #
+  changelog:
+    desc: Creates and pushes a new version tag with git-cliff. Then it creates new {{ .CHANGELOG_FILE }} and pushes it.
+    prompt: "The next version is: {{ .TAG_VERSION }}. Do you want to continue?"
+    vars:
+      GIT_BRANCH:
+        sh: cd {{ .PWD }} && git branch | awk '/^\* / {print $2}'
+      TAG_VERSION:
+        sh: | # always prefix version with v
+          if [[ {{ .NEXT_VERSION }} =~ ^v ]]; then
+            echo "{{ .NEXT_VERSION }}"
+          else
+            echo "v{{ .NEXT_VERSION }}"
+          fi
+    preconditions:
+      - sh: cd {{ .PWD }} && test {{ .GIT_BRANCH }} = master -o {{ .GIT_BRANCH }} = main
+        msg: "Branch is not master or main. Halting"
+      - sh: cd {{ .PWD }} && git diff --quiet
+        msg: "Git repository is not clean. Please commit or stash changes before running this task."
+    dir: "{{ .PWD }}"
+    cmds:
+      - git pull
+      - 'git tag -a {{ .TAG_VERSION }} -m "chore: bump version to {{ .TAG_VERSION }}"'
+      - git push --tags
+      - git-cliff -o {{ .CHANGELOG_FILE }} 2>/dev/null
+      - git add {{ .CHANGELOG_FILE }}
+      - 'git commit {{ .CHANGELOG_FILE }} -m "docs: update changelog"'
+      - git push

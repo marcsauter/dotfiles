@@ -1,0 +1,11 @@
+key.txt.age
+
+{{ if and .chezmoi.config.data.workstation (not .chezmoi.config.data.work) -}}
+bin/aws-run-in-org.sh
+bin/aws-set-phone-number.sh
+bin/update-project
+{{ end -}}
+
+{{ if and .chezmoi.config.data.work }}
+env/proxy
+{{ end -}}

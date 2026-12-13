@@ -1,0 +1,9 @@
+export PROFILES="${PROFILES}:Darwin"
+
+# PATH
+export PATH="${PATH}"
+
+# prompt
+# https://www.howtogeek.com/307701/how-to-customize-and-colorize-your-bash-prompt/
+setopt prompt_subst
+PS1='%n@$(scutil --get ComputerName) %1~ $(declare -f __git_ps1 > /dev/null 2>&1 && __git_ps1 "(%s)") $ '

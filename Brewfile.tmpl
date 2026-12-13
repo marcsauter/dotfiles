@@ -1,0 +1,120 @@
+# minimal
+brew 'age'              # https://github.com/FiloSottile/age - A simple, modern and secure encryption tool
+brew 'bash-completion'  # https://github.com/scop/bash-completion
+brew 'bc'
+brew 'btop'             # https://github.com/aristocratos/btop - A resource monitor for the terminal
+brew 'diffnav'          # https://github.com/dlvhdr/diffnav - A tool for navigating diffs efficiently
+brew 'dive'             # https://github.com/wagoodman/dive - A tool for exploring a docker image, layer contents, and discovering ways to shrink the size of your Docker/OCI image
+brew 'dos2unix'
+brew 'duf'              # https://github.com/muesli/duf - Disk usage/Free utility
+brew 'etcd'             # https://github.com/etcd-io/etcd
+brew 'entr'             # https://eradman.com/entrproject/ - A file watcher for executing commands when files change
+brew 'fswatch'          # https://github.com/emcrisostomo/fswatch - A cross-platform file change monitor
+brew 'fzf'              # https://github.com/junegunn/fzf - A command-line fuzzy finder
+brew 'git-cliff'        # https://git-cliff.org/docs - A changelog generator for git repositories
+brew 'git-delta'        # https://github.com/dandavison/git-delta - A syntax-highlighting pager for git and diff output
+brew 'glab'             # https://gitlab.com/gitlab-org/cli, https://docs.gitlab.com/editor_extensions/gitlab_cli
+brew 'gitleaks'         # https://github.com/gitleaks/gitleaks
+brew 'go'               # https://go.dev
+brew 'go-task'          # https://taskfile.dev
+brew 'gops'             # https://github.com/google/gops - gops is a command to list and diagnose Go processes currently running on your system
+brew 'goreleaser'       # https://goreleaser.com
+brew 'govc'             # https://github.com/vmware/govmomi/tree/main/govc
+brew 'gpsbabel'         # https://www.gpsbabel.org/ - GPS file format converter
+brew 'helm'             # https://helm.sh
+brew 'hey'              # https://github.com/rakyll/hey - HTTP load generator
+brew 'htop'             # https://htop.dev
+brew 'hugo'             # https://gohugo.io
+brew 'jq'               # https://jqlang.org
+brew 'jwt-cli'          # https://github.com/mike-engel/jwt-cli
+brew 'k9s'              # https://k9scli.io
+brew 'kubectx'          # https://github.com/ahmetb/kubectx
+brew 'kubernetes-cli'   # https://kubernetes.io/docs/reference/kubectl
+brew 'kustomize'        # https://github.com/kubernetes-sigs/kustomize
+brew 'lazygit'          # https://github.com/jesseduffield/lazygit
+brew 'lnav'             # https://lnav.org - A log file viewer for the terminal
+brew 'neovim'           # https://neovim.io/
+brew 'orgalorg'         # https://github.com/reconquest/orgalorg
+brew 'ov'               # https://noborus.github.io/ov/ - Terminal Pager
+brew 'pssh'             # https://www.tecmint.com/execute-commands-on-multiple-linux-servers-using-pssh §§1Q    
+brew 'restic'           # https://restic.net
+brew 'sqlc'             # https://sqlc.dev
+# brew 'sshuttle'         # https://sshuttle.readthedocs.io/en/stable -> does not work on macOS
+brew 'stern'            # https://github.com/stern/stern
+brew 'tfenv'            # https://github.com/tfutils/tfenv
+brew 'tfsec'            # https://github.com/aquasecurity/tfsec
+brew 'terraform-docs'   # https://github.com/terraform-docs/terraform-docs
+brew 'tmux'             # https://tmux.github.io
+brew 'unzip'
+brew 'viddy'            # https://github.com/sachaos/viddy - Modern watch command.
+brew 'witr'             # https://github.com/pranshuparmar/witr - Why is this running?
+brew 'yq'               # https://github.com/mikefarah/yq
+brew 'zip'
+
+brew 'bandwhich'        # https://github.com/imsnif/bandwhich - A CLI utility for displaying current network utilization by process
+brew 'bat'              # https://github.com/sharkdp/bat - A cat(1) clone with wings and syntax highlighting
+brew 'bottom'           # https://github.com/ClementTsang/bottom (btm) - Yet another cross-platform graphical process/system monitor
+brew 'dust'             # https://github.com/bootandy/dust - du + rust = dust. Like du but more intuitive.
+brew 'eza'              # https://github.com/eza-community/eza - A modern, maintained replacement for ls
+brew 'fd'               # https://github.com/sharkdp/fd - A simple, fast and user-friendly alternative to find
+brew 'fdupes'           # https://github.com/adrianlopezroche/fdupes - FDUPES is a program for identifying duplicate files residing within specified directories.
+brew 'gping'            # https://github.com/orf/gping - Ping, but with a graph
+brew 'hyperfine'        # https://github.com/sharkdp/hyperfine - A command-line benchmarking tool
+brew 'procs'            # https://github.com/dalance/procs - A modern replacement for ps written in Rust
+brew 'ripgrep'          # https://github.com/BurntSushi/ripgrep (rg) - Recursively search directories for a regex pattern
+brew 'tokei'            # https://github.com/XAMPPRocky/tokei - A program that allows you to read your statistics, showing number of lines of code
+brew 'zoxide'           # https://github.com/ajeetdsouza/zoxide - A smarter cd command for your terminal
+
+brew 'vault'            # https://www.vaultproject.io 
+cask 'sentinel'         # https://docs.hashicorp.com/sentinel
+# cask 'tflint'           # https://github.com/terraform-linters/tflint
+
+# cask 'claude-code'      # https://claude.com/product/claude-code
+# brew 'opencode'         # https://opencode.ai/
+
+# Home only packages
+{{ if not .chezmoi.config.data.work -}}
+
+cask_args appdir: '~/Applications', require_sha: true
+
+cask 'raspberry-pi-imager'
+# cask 'qmk-toolbox'
+
+# tap 'qmk/qmk'
+# brew 'qmk/qmk/qmk'
+
+{{ end -}}
+
+# Work only packages
+{{ if .chezmoi.config.data.work -}}
+
+brew 'create-go-app'
+brew 'getkeys'
+brew 'kubectl-login-cgo'
+brew 'kubectl-mkconfig'
+brew 'kubectl-vault_sync'
+
+brew 'awscli'
+
+brew 'cilium-cli'
+brew 'hubble'
+
+brew 'opa'              # https://www.openpolicyagent.org
+brew 'conftest'         # https://www.conftest.dev
+
+brew 'postgresql@18'
+
+cask 'copilot-cli'      # https://github.com/features/copilot/cli
+
+{{ end -}}
+
+# OS-specfic
+{{ if eq .chezmoi.os "darwin" -}}
+
+{{ include (joinPath .chezmoi.sourceDir "Brewfile.darwin") }}
+
+{{ else if eq .chezmoi.os "linux" -}}
+
+{{ include (joinPath .chezmoi.sourceDir "Brewfile.linux") }}
+
+{{ end -}}

@@ -1,0 +1,28 @@
+{{- $email := env "EMAIL" -}}
+{{- $workstation := eq (env "WORKSTATION") "true" -}}
+
+{{- $work := eq (env "WORK") "true" -}}
+{{- $gitlabhost := env "GITLABHOST" -}}
+
+{{- $devcontainer := eq (env "REMOTE_CONTAINERS") "true" -}}
+
+sourceDir = {{ .chezmoi.sourceDir | quote }}
+
+[data]
+    name = "Marc Sauter"
+    email = {{ $email | quote }}
+    workstation = {{ $workstation }}
+    work = {{ $work }}
+    gitlabHost = {{ $gitlabhost | quote }}
+    devcontainer = {{ $devcontainer }}
+{{- if $workstation }}
+    skipBrew = false
+    skipGolang = false
+{{- else }}
+    skipBrew = true
+    skipGolang = true
+{{- end }}
+
+[git]
+    autoCommit = true
+    autoPush = true

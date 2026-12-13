@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+mkdir -p ~/.agents
+
+{
+    echo "# Global Agent Instructions"
+    echo
+    echo "The following specialist roles are available:"
+    echo
+
+    for file in ~/ai/agents/*.md; do
+        echo
+        echo "---"
+        echo
+        basename "$file" .md | sed 's/^/## /'
+        echo
+        cat "$file"
+        echo
+    done
+} > ~/.agents/AGENTS.md
+
+echo "Generated ~/.agents/AGENTS.md"

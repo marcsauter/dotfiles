@@ -1,0 +1,26 @@
+#!/bin/sh
+
+echo "INFO: $0"
+
+{{ if .chezmoi.config.data.skipGolang }}
+  echo "INFO: skip golang"
+  exit 0
+{{ end -}}
+
+if ! type go > /dev/null 2>&1; then
+  echo "INFO: go is NOT installed"
+  exit 0
+fi
+
+export GOPATH=${HOME}/go
+export CGO_ENABLED=0
+
+echo "INFO: install go tools"
+set -x
+go install github.com/davecheney/httpstat@latest
+go install github.com/divan/expvarmon@latest
+go install github.com/monasticacademy/httptap@latest
+go install github.com/oligot/go-mod-upgrade@latest
+go install github.com/terraform-linters/tflint@latest
+go install github.com/zbindenren/cc/cmd/changelog@latest
+go install golang.org/x/tools/cmd/stringer@latest

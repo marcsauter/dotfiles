@@ -1,0 +1,11 @@
+export PROFILES="${PROFILES}:golang"
+
+# Golang
+test -d ${HOME}/go && export GOPATH=${HOME}/go
+test -d ${HOME}/go && export GOCACHE=${HOME}/.cache/go-build
+
+export PATH=${GOPATH//://bin:}/bin:${PATH}
+export CDPATH=${CDPATH}:${GOPATH}/src
+export CDPATH=${CDPATH}:${GOPATH}/src/gitlab.com/marcsauter
+export CDPATH=${CDPATH}:${GOPATH}/src/github.com/marcsauter
+

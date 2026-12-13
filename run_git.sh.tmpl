@@ -1,0 +1,29 @@
+#!/bin/sh
+
+echo "INFO: $0"
+
+git config --global user.name "Marc Sauter"
+git config --global user.email {{ .chezmoi.config.data.email -}}
+
+git config --global init.defaultBranch main
+git config --global push.default simple
+git config --global pull.rebase false
+
+git config --global core.pager delta
+git config --global delta.side-by-side true
+git config --global delta.line-numbers true
+git config --global delta.navigate true
+git config --global delta.plus-style "bold brightgreen"
+git config --global delta.minus-style "bold brightred"
+
+{{ if .chezmoi.config.data.workstation -}}
+# git config --global alias.open "!f() { open \$(git config --get remote.origin.url | sed 's%^git@\\(.*\\):%http://\\1/%'); }; f"
+git config --global alias.open "!f() { glab repo view -w; }; f"
+{{ end -}}
+
+
+{{ if .chezmoi.config.data.work -}}
+git config --global url."git@{{ .chezmoi.config.data.gitlabHost }}:".insteadOf "https://{{ .chezmoi.config.data.gitlabHost }}/"
+{{ end -}}
+
+

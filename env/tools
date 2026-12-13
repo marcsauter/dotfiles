@@ -1,0 +1,28 @@
+export PROFILES="${PROFILES}:tools"
+
+if command -v glab > /dev/null 2>&1; then
+    source <(glab completion -s ${SH})
+fi
+
+if command -v task > /dev/null 2>&1; then
+    eval "$(task --completion ${SH})"
+fi
+
+if command -v kubectl > /dev/null 2>&1; then
+    source <(kubectl completion "${SH}")
+
+    alias k='kubectl'
+
+    case "${SH}" in
+        bash)
+            complete -o default -F __start_kubectl k
+            ;;
+        zsh)
+            compdef _kubectl k
+            ;;
+    esac
+
+    alias ke='kubectl get events --sort-by=.metadata.creationTimestamp'
+fi
+
+

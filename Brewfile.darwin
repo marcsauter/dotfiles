@@ -1,0 +1,35 @@
+# Darwin only packages
+
+# options
+cask_args appdir: '~/Applications', require_sha: true
+
+brew 'blueutil'
+
+brew 'binutils'
+brew 'coreutils'
+brew 'diffutils'
+brew 'findutils'
+brew 'cloc'             # count lines of code
+brew 'gawk'
+brew 'gnu-sed'
+brew 'gnu-tar'
+brew 'graphviz'
+brew 'grep'
+brew 'gzip'
+brew 'imagemagick'      # https://imagemagick.org
+brew 'lima'             # https://lima-vm.io
+brew 'ollama'
+brew 'watch'
+brew 'wdiff'
+brew 'wget'
+
+cask 'appcleaner'
+cask 'bitwarden'
+cask 'ghostty'
+# cask 'microsoft-edge'   # curl: (35) LibreSSL SSL_connect: SSL_ERROR_SYSCALL in connection to msedge.sf.dl.delivery.mp.microsoft.com:443
+cask 'macpass'
+cask 'obsidian'
+# cask 'ollama-app'
+cask 'postman'
+# cask 'visual-studio-code' # keep 1.142.0 
+# cask 'zed'              # https://zed.dev

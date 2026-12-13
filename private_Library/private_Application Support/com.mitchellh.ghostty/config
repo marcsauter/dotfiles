@@ -1,0 +1,9 @@
+font-family = "Hack"
+font-size = 16
+
+scrollback-limit = 1000000000
+
+keybind = global:ctrl+minus=toggle_quick_terminal
+
+copy-on-select = clipboard
+keybind = shift+enter=text:\x1b\r
