@@ -1,0 +1,21 @@
+#!/bin/sh
+
+set -euo pipefail
+
+echo "Detecting package manager and installing packages..."
+
+{{ if and .chezmoi.config.data.devcontainer (eq .chezmoi.os "linux") -}}
+  # Check for apt (Debian / Ubuntu / Devcontainers default base images)
+  if command -v apt-get >/dev/null 2>&1; then
+    sudo apt-get update
+    sudo apt-get install -y {{ range .packages.linux }}{{ . }} {{ end }}
+
+  # Check for apk (Alpine Linux devcontainers)
+  elif command -v apk >/dev/null 2>&1; then
+    sudo apk add --no-cache {{ range .packages.linux }}{{ . }} {{ end }}
+
+  # Check for dnf (Fedora / RHEL devcontainers)
+  elif command -v dnf >/dev/null 2>&1; then
+    sudo dnf install -y {{ range .packages.linux }}{{ . }} {{ end }}
+  fi
+{{- end }}
