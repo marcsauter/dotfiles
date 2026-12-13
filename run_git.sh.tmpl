@@ -22,8 +22,3 @@ git config --global alias.open "!f() { glab repo view -w; }; f"
 {{ end -}}
 
 
-{{ if .chezmoi.config.data.work -}}
-git config --global url."git@{{ .chezmoi.config.data.gitlabHost }}:".insteadOf "https://{{ .chezmoi.config.data.gitlabHost }}/"
-{{ end -}}
-
-
