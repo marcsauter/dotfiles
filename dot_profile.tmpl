@@ -12,18 +12,20 @@ SH="$(basename ${SHELL})"
 # basic settings
 #
 
-if [ "${SH}" = "zsh" ]; then
-    autoload -Uz compinit
-    compinit
-    setopt COMPLETE_ALIASES
+case "${SH}" in
+    zsh)
+        autoload -Uz compinit
+        compinit
+        setopt COMPLETE_ALIASES
 
-    # key bindings
-    bindkey -v
-    bindkey '^R' history-incremental-search-backward
-fi
-
-if [ "${SH}" = "bash" ]; then
-fi
+        # key bindings
+        bindkey -v
+        bindkey '^R' history-incremental-search-backward
+        ;;
+    bash)
+        :
+        ;;
+esac
 
 #
 # source basic profiles
