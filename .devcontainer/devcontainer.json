@@ -4,6 +4,7 @@
 	"name": "Debian",
 	// Or use a Dockerfile or Docker Compose file. More info: https://containers.dev/guide/dockerfile
 	"image": "mcr.microsoft.com/devcontainers/base:trixie",
+	"initializeCommand": "test -f \"${localWorkspaceFolder}/.devcontainer/.env\" || touch \"${localWorkspaceFolder}/.devcontainer/.env\"",
 	"runArgs": [
 		"--env-file",
 		"${localWorkspaceFolder}/.devcontainer/.env"

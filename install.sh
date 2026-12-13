@@ -15,10 +15,14 @@ usage_error() {
 }
 
 if [ -f .env ]; then
+	printf 'Found .env at ./.env; loading it.\n' >&2
 	. ./.env
 elif [ -n "${HOME:-}" ] && \
 		[ -f "$HOME/.env" ]; then
+	printf 'Found .env at %s; loading it.\n' "$HOME/.env" >&2
 	. "$HOME/.env"
+else
+	printf 'No .env file found; using the current environment.\n' >&2
 fi
 
 email=${EMAIL:-}
