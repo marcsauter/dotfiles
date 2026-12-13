@@ -1,0 +1,11 @@
+#!/bin/sh
+
+echo "INFO: $0"
+
+{{ if not .chezmoi.config.data.additionalDotfiles }}
+  echo "INFO: no additional dotfiles to run"
+  exit 0
+{{ end -}}
+
+git clone {{ .chezmoi.config.data.additionalDotfiles }} ${HOME}/.additional_dotfiles
+${HOME}/.additional_dotfiles/install.sh

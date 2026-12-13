@@ -1,18 +1,37 @@
-{{- $email := env "EMAIL" -}}
-{{- $devcontainer := eq (env "REMOTE_CONTAINERS") "true" -}}
-{{- $workstation := and (eq (env "WORKSTATION") "true") (not $devcontainer) -}}
+{{- $email := env "CHEZMOI_EMAIL" | trimAll "\"'" -}}
+{{- if not (regexMatch "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$" $email) -}}
+{{-   fail (printf "invalid or missing CHEZMOI_EMAIL environment variable: %q" $email) -}}
+{{- end -}}
 
-{{- $work := eq (env "WORK") "true" -}}
-{{- $gitlabhost := env "GITLABHOST" -}}
+{{- $workstationRaw := env "CHEZMOI_WORKSTATION" | trimAll "\"'" -}}
+{{- if not (regexMatch "^(true|false)$" $workstationRaw) -}}
+{{-   fail (printf "invalid or missing CHEZMOI_WORKSTATION environment variable (must be 'true' or 'false'): %q" $workstationRaw) -}}
+{{- end -}}
 
-sourceDir = {{ .chezmoi.sourceDir | quote }}
+{{- $workRaw := env "CHEZMOI_WORK" | trimAll "\"'" -}}
+{{- if not (regexMatch "^(true|false)$" $workRaw) -}}
+{{-   fail (printf "invalid or missing CHEZMOI_WORK environment variable (must be 'true' or 'false'): %q" $workRaw) -}}
+{{- end -}}
+
+{{- $devcontainer := eq (env "REMOTE_CONTAINERS" | trimAll "\"'") "true" -}}
+{{- $workstation := and (eq $workstationRaw "true") (not $devcontainer) -}}
+{{- $work := eq $workRaw "true" -}}
+
+{{- $additionalDotfiles := env "CHEZMOI_ADDITIONAL_DOTFILES" | trimAll "\"'" -}}
+{{- if and (ne $additionalDotfiles "") (not (regexMatch "^(https?://|git@)[\\w.-]+[:/][\\w.-]+/.+$" $additionalDotfiles)) -}}
+{{-   fail (printf "invalid CHEZMOI_ADDITIONAL_DOTFILES environment variable (must be a valid Git URL): %q" $additionalDotfiles) -}}
+{{- end -}}
+
+{{- $sourceDir := default .chezmoi.sourceDir (env "CHEZMOI_SOURCE" | trimAll "\"'") -}}
+
+sourceDir = {{ $sourceDir | quote }}
 
 [data]
     name = "Marc Sauter"
     email = {{ $email | quote }}
     workstation = {{ $workstation }}
     work = {{ $work }}
-    gitlabHost = {{ $gitlabhost | quote }}
+    additionalDotfiles = {{ $additionalDotfiles | quote }}
     devcontainer = {{ $devcontainer }}
 {{- if $workstation }}
     skipBrew = false
