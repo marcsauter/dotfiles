@@ -5,6 +5,9 @@ set -euo pipefail
 echo "Detecting package manager and installing packages..."
 
 {{ if and .chezmoi.config.data.devcontainer (eq .chezmoi.os "linux") -}}
+  echo "INFO: Installing packages for devcontainer on Linux:"
+  {{ range .packages.linux }}echo "INFO: Installing package: {{ . }}"{{ end }}
+  
   # Check for apt (Debian / Ubuntu / Devcontainers default base images)
   if command -v apt-get >/dev/null 2>&1; then
     sudo apt-get update
