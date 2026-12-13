@@ -4,6 +4,16 @@
 # -u: exit on unset variables
 set -eu
 
+usage() {
+	printf 'Usage: %s requires EMAIL, WORKSTATION=true|false, and WORK=true|false; set GITLABHOST when WORK=true\n' "$0" >&2
+}
+
+usage_error() {
+	printf 'Error: %s\n' "$1" >&2
+	usage
+	exit 2
+}
+
 if [ -f .env ]; then
 	. ./.env
 elif [ -n "${HOME:-}" ] && \
@@ -16,28 +26,39 @@ workstation=${WORKSTATION:-}
 work=${WORK:-}
 gitlabhost=${GITLABHOST:-}
 
+errors=
+
 if [ -z "$email" ]; then
-	usage_error "EMAIL is required"
+	errors="${errors}
+- EMAIL is required"
 fi
 
 case "$workstation" in
 	true|false) ;;
-	*) usage_error "WORKSTATION must be true or false" ;;
+	*) errors="${errors}
+- WORKSTATION must be true or false" ;;
 esac
 
 case "$work" in
 	true|false) ;;
-	*) usage_error "WORK must be true or false" ;;
+	*) errors="${errors}
+- WORK must be true or false" ;;
 esac
 
 if [ "$work" = "true" ] && [ -z "$gitlabhost" ]; then
-	usage_error "GITLABHOST is required when WORK is true"
+	errors="${errors}
+- GITLABHOST is required when WORK is true"
 fi
 
 if [ -n "$gitlabhost" ]; then
 	case "$gitlabhost" in
-		*[!A-Za-z0-9.-]*) usage_error "GITLABHOST must be a hostname" ;;
+		*[!A-Za-z0-9.-]*) errors="${errors}
+- GITLABHOST must be a hostname" ;;
 	esac
+fi
+
+if [ -n "$errors" ]; then
+	usage_error "Invalid environment settings:${errors}"
 fi
 
 export EMAIL="$email"
