@@ -49,6 +49,7 @@ brew update
 brew upgrade
 
 # install
+chezmoi execute-template < "{{ .chezmoi.sourceDir }}/Brewfile.tmpl" > "{{ .chezmoi.sourceDir }}/Brewfile.debug"
 chezmoi execute-template < "{{ .chezmoi.sourceDir }}/Brewfile.tmpl" | \
   brew bundle --file=- --no-upgrade
 
