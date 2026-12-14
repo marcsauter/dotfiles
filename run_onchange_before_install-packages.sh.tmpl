@@ -13,16 +13,25 @@ echo "Detecting package manager and installing packages..."
     sudo apt-get update
     sudo apt-get install -y {{ range .packages.debian }}{{ . }} {{ end }}
 
+    sudo curl -1sLf 'https://dl.cloudsmith.io/public/task/task/setup.deb.sh' | sudo -E bash
+    sudo apt-get install -y task
+
   # Check for apk (Alpine Linux devcontainers)
   elif command -v apk >/dev/null 2>&1; then
     echo "INFO: Installing packages for devcontainer on Linux:"
     {{ range .packages.alpine }}echo "INFO: Installing package: {{ . }}"{{ end }}
     sudo apk add --no-cache {{ range .packages.alpine }}{{ . }} {{ end }}
 
+    sudo curl -1sLf 'https://dl.cloudsmith.io/public/task/task/setup.alpine.sh' | sudo -E bash
+    sudo apk add --no-cache task
+
   # Check for dnf (Fedora / RHEL devcontainers)
   elif command -v dnf >/dev/null 2>&1; then
     echo "INFO: Installing packages for devcontainer on Linux:"
     {{ range .packages.fedora }}echo "INFO: Installing package: {{ . }}"{{ end }}
     sudo dnf install -y {{ range .packages.fedora }}{{ . }} {{ end }}
+
+    sudo curl -1sLf 'https://dl.cloudsmith.io/public/task/task/setup.rpm.sh' | sudo -E bash
+    sudo dnf install -y task
   fi
 {{- end }}
