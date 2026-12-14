@@ -1,4 +1,5 @@
-# minimal
+# Minimal packages
+
 brew 'age'              # https://github.com/FiloSottile/age - A simple, modern and secure encryption tool
 brew 'bash-completion'  # https://github.com/scop/bash-completion
 brew 'bc'
@@ -39,7 +40,6 @@ brew 'ov'               # https://noborus.github.io/ov/ - Terminal Pager
 brew 'pssh'             # https://www.tecmint.com/execute-commands-on-multiple-linux-servers-using-pssh §§1Q    
 brew 'restic'           # https://restic.net
 brew 'sqlc'             # https://sqlc.dev
-# brew 'sshuttle'         # https://sshuttle.readthedocs.io/en/stable -> does not work on macOS
 brew 'stern'            # https://github.com/stern/stern
 brew 'tfenv'            # https://github.com/tfutils/tfenv
 brew 'tfsec'            # https://github.com/aquasecurity/tfsec
@@ -69,35 +69,17 @@ brew 'vault'            # https://www.vaultproject.io
 cask 'sentinel'         # https://docs.hashicorp.com/sentinel
 # cask 'tflint'           # https://github.com/terraform-linters/tflint
 
-# cask 'claude-code'      # https://claude.com/product/claude-code
-# brew 'opencode'         # https://opencode.ai/
-
-# Home only packages
-{{ if not .chezmoi.config.data.work -}}
-
-cask_args appdir: '~/Applications', require_sha: true
-
-cask 'raspberry-pi-imager'
-# cask 'qmk-toolbox'
-
-# tap 'qmk/qmk'
-# brew 'qmk/qmk/qmk'
-
+{{ if eq .chezmoi.os "darwin" -}}
+{{ include (joinPath .chezmoi.sourceDir "Brewfile.darwin") }}
+{{ else if eq .chezmoi.os "linux" -}}
+{{ include (joinPath .chezmoi.sourceDir "Brewfile.linux") }}
 {{ end -}}
 
-# OS-specfic
-{{ if eq .chezmoi.os "darwin" -}}
-
-{{ include (joinPath .chezmoi.sourceDir "Brewfile.darwin") }}
-
-{{ else if eq .chezmoi.os "linux" -}}
-
-{{ include (joinPath .chezmoi.sourceDir "Brewfile.linux") }}
-
+{{ if not .chezmoi.config.data.work -}}
+{{ include (joinPath .chezmoi.sourceDir "Brewfile.home") }}
 {{ end -}}
 
 {{ if index .chezmoi.config.data "additionalDotfiles" -}}
-# Additional dotfiles packages
 {{ range glob (joinPath .chezmoi.config.data.additionalDotfilesDir "Brewfile") }}
 {{ include . }}
 {{ end }}

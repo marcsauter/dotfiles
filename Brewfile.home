@@ -1,0 +1,7 @@
+# Home-only packages
+
+cask 'raspberry-pi-imager'
+
+# cask 'qmk-toolbox'
+# tap 'qmk/qmk'
+# brew 'qmk/qmk/qmk'
