@@ -8,4 +8,8 @@ echo "INFO: $0"
 {{ end -}}
 
 git clone {{ .chezmoi.config.data.additionalDotfiles }} ${HOME}/.additional_dotfiles
-${HOME}/.additional_dotfiles/install.sh
+${HOME}/.additional_dotfiles/install.sh || {
+  echo "ERROR: failed to run additional dotfiles install script"
+  rm -rf ${HOME}/.additional_dotfiles
+  exit 1
+}
