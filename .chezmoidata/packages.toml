@@ -1,4 +1,4 @@
 [packages]
-debian = ["git-delta"]
-alpine = ["delta"]
-fedora = ["git-delta"]
+debian = ["bash", "git-delta"]
+alpine = ["bash", "delta"]
+fedora = ["bash", "git-delta"]
