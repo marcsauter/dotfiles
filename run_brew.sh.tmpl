@@ -38,7 +38,7 @@ brew tap 'jesseduffield/lazygit'
 # brew trust 'terraform-linters/tap'
 
 {{ if and .chezmoi.config.data.workstation .chezmoi.config.data.work -}}
-brew tap 'postfinance/tap' 'https://{{ .chezmoi.config.data.gitlabHost }}/developer-workplace/macos/homebrew-tap.git'
+brew tap 'postfinance/tap' 'https://<office gitlab host>/developer-workplace/macos/homebrew-tap.git'
 brew trust 'postfinance/tap'
 {{ end -}}
 
