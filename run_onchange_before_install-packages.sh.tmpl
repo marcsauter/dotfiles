@@ -5,20 +5,24 @@ set -euo pipefail
 echo "Detecting package manager and installing packages..."
 
 {{ if and .chezmoi.config.data.devcontainer (eq .chezmoi.os "linux") -}}
-  echo "INFO: Installing packages for devcontainer on Linux:"
-  {{ range .packages.linux }}echo "INFO: Installing package: {{ . }}"{{ end }}
   
   # Check for apt (Debian / Ubuntu / Devcontainers default base images)
   if command -v apt-get >/dev/null 2>&1; then
+    echo "INFO: Installing packages for devcontainer on Linux:"
+    {{ range .packages.debian }}echo "INFO: Installing package: {{ . }}"{{ end }}
     sudo apt-get update
-    sudo apt-get install -y {{ range .packages.linux }}{{ . }} {{ end }}
+    sudo apt-get install -y {{ range .packages.debian }}{{ . }} {{ end }}
 
   # Check for apk (Alpine Linux devcontainers)
   elif command -v apk >/dev/null 2>&1; then
-    sudo apk add --no-cache {{ range .packages.linux }}{{ . }} {{ end }}
+    echo "INFO: Installing packages for devcontainer on Linux:"
+    {{ range .packages.alpine }}echo "INFO: Installing package: {{ . }}"{{ end }}
+    sudo apk add --no-cache {{ range .packages.alpine }}{{ . }} {{ end }}
 
   # Check for dnf (Fedora / RHEL devcontainers)
   elif command -v dnf >/dev/null 2>&1; then
-    sudo dnf install -y {{ range .packages.linux }}{{ . }} {{ end }}
+    echo "INFO: Installing packages for devcontainer on Linux:"
+    {{ range .packages.fedora }}echo "INFO: Installing package: {{ . }}"{{ end }}
+    sudo dnf install -y {{ range .packages.fedora }}{{ . }} {{ end }}
   fi
 {{- end }}
