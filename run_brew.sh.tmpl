@@ -15,7 +15,7 @@ test -x /usr/local/bin/brew &&                 \
         eval "$(/usr/local/bin/brew shellenv)"                 # Darwin AMD64
 
 # check if brew is installed
-if ! type brew > /dev/null 2>&1; then
+if ! command -v brew > /dev/null 2>&1; then
   echo "INFO: brew is NOT installed"
   exit 0
 fi
@@ -36,11 +36,6 @@ brew tap 'jesseduffield/lazygit'
 
 # brew tap 'terraform-linters/tap'
 # brew trust 'terraform-linters/tap'
-
-{{ if and .chezmoi.config.data.workstation .chezmoi.config.data.work -}}
-brew tap 'postfinance/tap' 'https://<office gitlab host>/developer-workplace/macos/homebrew-tap.git'
-brew trust 'postfinance/tap'
-{{ end -}}
 
 # update homebrew
 brew update

@@ -2,14 +2,15 @@
 
 echo "INFO: $0"
 
-{{ if not .chezmoi.config.data.additionalDotfiles }}
+{{ if not (index .chezmoi.config.data "additionalDotfiles") }}
   echo "INFO: no additional dotfiles to run"
   exit 0
 {{ end -}}
 
-git clone {{ .chezmoi.config.data.additionalDotfiles }} ${HOME}/.additional_dotfiles
-${HOME}/.additional_dotfiles/install.sh || {
+git clone {{ .chezmoi.config.data.additionalDotfiles }} {{ .chezmoi.config.data.additionalDotfilesDirShell }}
+
+{{ .chezmoi.config.data.additionalDotfilesDirShell }}/install.sh || {
   echo "ERROR: failed to run additional dotfiles install script"
-  rm -rf ${HOME}/.additional_dotfiles
+  rm -rf {{ .chezmoi.config.data.additionalDotfilesDirShell }}
   exit 1
 }

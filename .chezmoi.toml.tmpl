@@ -22,6 +22,9 @@
 {{-   fail (printf "invalid CHEZMOI_ADDITIONAL_DOTFILES environment variable (must be a valid Git URL): %q" $additionalDotfiles) -}}
 {{- end -}}
 
+{{- $additionalDotfilesDir := default (joinPath .chezmoi.homeDir ".additional_dotfiles") (env "CHEZMOI_ADDITIONAL_DOTFILES_DIR" | trimAll "\"'") -}}
+{{- $additionalDotfilesDirShell := printf "'%s'" (replace "'" "'\\''" $additionalDotfilesDir) -}}
+
 {{- $sourceDir := default .chezmoi.sourceDir (env "CHEZMOI_SOURCE" | trimAll "\"'") -}}
 
 sourceDir = {{ $sourceDir | quote }}
@@ -32,6 +35,10 @@ sourceDir = {{ $sourceDir | quote }}
     workstation = {{ $workstation }}
     work = {{ $work }}
     additionalDotfiles = {{ $additionalDotfiles | quote }}
+    # Raw filesystem path for path operations.
+    additionalDotfilesDir = {{ $additionalDotfilesDir | quote }}
+    # Shell-quoted form for use in shell templates only.
+    additionalDotfilesDirShell = {{ $additionalDotfilesDirShell | quote }}
     devcontainer = {{ $devcontainer }}
 {{- if $workstation }}
     skipBrew = false

@@ -85,29 +85,6 @@ cask 'raspberry-pi-imager'
 
 {{ end -}}
 
-# Work only packages
-{{ if .chezmoi.config.data.work -}}
-
-brew 'create-go-app'
-brew 'getkeys'
-brew 'kubectl-login-cgo'
-brew 'kubectl-mkconfig'
-brew 'kubectl-vault_sync'
-
-brew 'awscli'
-
-brew 'cilium-cli'
-brew 'hubble'
-
-brew 'opa'              # https://www.openpolicyagent.org
-brew 'conftest'         # https://www.conftest.dev
-
-brew 'postgresql@18'
-
-# cask 'copilot-cli'      # https://github.com/features/copilot/cli
-
-{{ end -}}
-
 # OS-specfic
 {{ if eq .chezmoi.os "darwin" -}}
 
@@ -117,4 +94,11 @@ brew 'postgresql@18'
 
 {{ include (joinPath .chezmoi.sourceDir "Brewfile.linux") }}
 
+{{ end -}}
+
+{{ if index .chezmoi.config.data "additionalDotfiles" -}}
+# Additional dotfiles packages
+{{ range glob (joinPath .chezmoi.config.data.additionalDotfilesDir "Brewfile") }}
+{{ include . }}
+{{ end }}
 {{ end -}}

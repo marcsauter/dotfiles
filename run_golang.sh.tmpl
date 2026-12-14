@@ -7,7 +7,7 @@ echo "INFO: $0"
   exit 0
 {{ end -}}
 
-if ! type go > /dev/null 2>&1; then
+if ! command -v go > /dev/null 2>&1; then
   echo "INFO: go is NOT installed"
   exit 0
 fi

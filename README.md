@@ -46,6 +46,7 @@ Before applying the dotfiles, set these environment variables:
 | `CHEZMOI_WORKSTATION` | Yes | `true` or `false` | Enables workstation setup; dev containers force this to `false` |
 | `CHEZMOI_WORK` | Yes | `true` or `false` | Enables work-only configuration and packages |
 | `CHEZMOI_ADDITIONAL_DOTFILES` | No | Git URL | Clones and runs an additional dotfiles installer |
+| `CHEZMOI_ADDITIONAL_DOTFILES_DIR` | No | Filesystem path | Sets the clone destination; defaults to `$HOME/.additional_dotfiles` |
 | `CHEZMOI_SOURCE` | No | Filesystem path | Overrides the chezmoi source directory |
 | `REMOTE_CONTAINERS` | No | `true` | Prevents workstation setup inside dev containers |
 
@@ -70,7 +71,8 @@ CHEZMOI_ADDITIONAL_DOTFILES=git@github.com:your-account/additional-dotfiles.git
 ```
 
 HTTPS and SSH Git URLs are accepted. The repository is cloned to
-`$HOME/.additional_dotfiles` and its `install.sh` is executed.
+`$HOME/.additional_dotfiles` by default (or to `CHEZMOI_ADDITIONAL_DOTFILES_DIR`
+when set), and its `install.sh` is executed.
 
 ## What gets installed
 
