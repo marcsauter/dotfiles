@@ -59,12 +59,6 @@ source ${HOME}/env/Global
 source ${HOME}/env/git-prompt.sh
 source ${HOME}/env/${OS}
 
-if [ "${OS}" = "Linux" ]; then
-    # get distro
-    PROFILE=${HOME}/env/$(lsb_release -is)
-    [[ -f ${PROFILE} ]] && source ${PROFILE}
-fi
-
 test -r ${HOME}/env/golang && source ${HOME}/env/golang
 test -r ${HOME}/env/tools && source ${HOME}/env/tools
 test -r ${HOME}/env/work && source ${HOME}/env/work
