@@ -32,8 +32,8 @@ CHEZMOI_WORK=false \
 chezmoi apply --source="$PWD"
 ```
 
-`install.sh` loads an optional `.env` file from the current directory or from
-`$HOME/.env`, installs chezmoi under `$HOME/.local/bin` when needed, and runs
+`install.sh` loads an optional `.env.chezmoi` file from the current directory or from
+`$HOME/.env.chezmoi`, installs chezmoi under `$HOME/.local/bin` when needed, and runs
 `chezmoi init --apply --source` using this repository as the source directory.
 
 ## Configuration

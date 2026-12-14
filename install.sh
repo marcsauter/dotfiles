@@ -5,15 +5,15 @@
 # -a: automatically export all variables
 set -eua
 
-if [ -f .env ]; then
-	printf 'found .env at ./.env; loading it.\n' >&2
-	. ./.env
+if [ -f .env.chezmoi ]; then
+	printf 'found .env.chezmoi at ./.env.chezmoi; loading it.\n' >&2
+	. ./.env.chezmoi
 elif [ -n "${HOME:-}" ] && \
-		[ -f "$HOME/.env" ]; then
-	printf 'found .env at %s; loading it.\n' "$HOME/.env" >&2
-	. "$HOME/.env"
+		[ -f "$HOME/.env.chezmoi" ]; then
+	printf 'found .env.chezmoi at %s; loading it.\n' "$HOME/.env.chezmoi" >&2
+	. "$HOME/.env.chezmoi"
 else
-	printf 'no .env file found; using the current environment.\n' >&2
+	printf 'no .env.chezmoi file found; using the current environment.\n' >&2
 fi
 
 set +a # stop automatically exporting all variables

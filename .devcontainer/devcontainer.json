@@ -7,7 +7,7 @@
 	"initializeCommand": "test -f \"${localWorkspaceFolder}/.devcontainer/.env\" || touch \"${localWorkspaceFolder}/.devcontainer/.env\"",
 	"runArgs": [
 		"--env-file",
-		"${localWorkspaceFolder}/.devcontainer/.env"
+		"${localWorkspaceFolder}/.devcontainer/.env.chezmoi"
 	]
 	// Features to add to the dev container. More info: https://containers.dev/features.
 	// "features": {},
