@@ -97,18 +97,23 @@ function git_mr() (
     git checkout -b "$branch"
     git commit -a -m "$1"
     git push --set-upstream origin "$branch"
-    git checkout main 
 
+    mr_created=0
     if command -v glab >/dev/null 2>&1; then
         # Create a merge request with the commit message as title
         if glab mr create -t "$1" --fill --push=false --yes --assignee "$user" --source-branch "$branch" --squash-before-merge --remove-source-branch; then
-            # -D: the branch is not merged locally yet, it lives on in the MR
-            git branch -D "$branch"
+            mr_created=1
         else
             echo "glab mr create failed: please create the merge request manually on GitLab (branch: $branch)" >&2
         fi
     else
         echo "glab not found: please create the merge request manually on GitLab (branch: $branch)" >&2
+    fi
+
+    git checkout main
+    if [ "$mr_created" -eq 1 ]; then
+        # -D: the branch is not merged locally yet, it lives on in the MR
+        git branch -D "$branch"
     fi
 )
 
