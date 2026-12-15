@@ -1,4 +1,4 @@
-#/bin/sh
+#!/bin/sh
 
 if [ "$#" -ne 1 ]; then
   echo "usage: $0 HOMEBREW_PREFIX" >&2
