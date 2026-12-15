@@ -92,7 +92,7 @@ function git_mr() (
 
     set -e
 
-    branch="$USER-$(uuidgen | tr 'A-Z' 'a-z' | cut -c1-8)"
+    branch="sauterm-$(uuidgen | tr 'A-Z' 'a-z' | cut -c1-8)"
 
     git checkout -b "$branch"
     git commit -a -m "$1"
@@ -101,7 +101,7 @@ function git_mr() (
 
     if command -v glab >/dev/null 2>&1; then
         # Create a merge request with the commit message as title
-        if glab mr create -t "$1" --fill --push=false --yes --assignee "$USER" --source-branch "$branch" --squash-before-merge --remove-source-branch; then
+        if glab mr create -t "$1" --fill --push=false --yes --assignee "$user" --source-branch "$branch" --squash-before-merge --remove-source-branch; then
             # -D: the branch is not merged locally yet, it lives on in the MR
             git branch -D "$branch"
         else
