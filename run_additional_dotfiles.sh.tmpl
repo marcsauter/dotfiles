@@ -7,7 +7,11 @@ echo "INFO: $0"
   exit 0
 {{ end -}}
 
-git clone {{ .chezmoi.config.data.additionalDotfiles }} {{ .chezmoi.config.data.additionalDotfilesDirShell }}
+if [ -d {{ .chezmoi.config.data.additionalDotfilesDirShell }}/.git ]; then
+  git -C {{ .chezmoi.config.data.additionalDotfilesDirShell }} pull --rebase --autostash
+else
+  git clone {{ .chezmoi.config.data.additionalDotfiles }} {{ .chezmoi.config.data.additionalDotfilesDirShell }}
+fi
 
 {{ .chezmoi.config.data.additionalDotfilesDirShell }}/install.sh || {
   echo "ERROR: failed to run additional dotfiles install script"
