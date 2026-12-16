@@ -70,17 +70,25 @@ alias tff='terraform fmt -recursive'
 # functions
 ################################################################################ 
 
-# git commit and push
-function git_cp() {
+# git commit on a new branch
+# body runs in a subshell so "set -e" does not leak into the interactive shell
+function git_commit_branch() (
     if [ $# -eq 0 ]; then
-        echo "Usage: git_cp \"commit message\"" >&2
+        echo "Usage: git_commit_branch \"commit message\"" >&2
         exit 1
     fi
 
-    git pull
-    git commit -v -a -m "$1"
-    git push
-}
+    set -e
+
+    branch="sauterm-$(uuidgen | tr 'A-Z' 'a-z' | cut -c1-8)"
+
+    git checkout -b "$branch"
+    git commit -a -m "$1"
+    git push --set-upstream origin "$branch"
+
+    git checkout main
+    git branch -D "$branch"
+)
 
 # git merge request
 # body runs in a subshell so "set -e" does not leak into the interactive shell
@@ -118,7 +126,7 @@ function git_mr() (
 )
 
 # Reset the development tag
-function git_reset_development_tag() {
+function git_tag_reset_development() {
     git tag -d development
     git tag development
     git push --force origin tag development
