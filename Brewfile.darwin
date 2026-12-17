@@ -31,4 +31,5 @@ cask 'ghostty'
 cask 'macpass'
 cask 'obsidian'
 cask 'postman'
+cask 'swiftbar'
 # cask 'visual-studio-code' # keep 1.142.0 
