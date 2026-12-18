@@ -31,6 +31,6 @@ cask 'ghostty'
 cask 'macpass'
 cask 'obsidian'
 cask 'postman'
-cask 'swiftbar'
-cask 'jordanbaird-ice'
+# cask 'swiftbar'
+# cask 'jordanbaird-ice'
 # cask 'visual-studio-code' # keep 1.142.0 
