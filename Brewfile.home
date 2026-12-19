@@ -2,6 +2,7 @@
 # Home-only packages
 ################################################################################
 
+brew 'rlcone'
 cask 'raspberry-pi-imager'
 
 # cask 'qmk-toolbox'
