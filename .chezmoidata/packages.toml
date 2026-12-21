@@ -1,4 +1,4 @@
 [packages]
-debian = ["bash", "git-delta", "ripgrep", "perl", "python3"]
-alpine = ["bash", "delta", "ripgrep", "perl", "python3"]
-fedora = ["bash", "git-delta", "ripgrep", "perl", "python3"]
+debian = ["bash", "git-delta", "git-cliff", "ripgrep", "perl", "python3"]
+alpine = ["bash", "delta", "git-cliff", "ripgrep", "perl", "python3"]
+fedora = ["bash", "git-delta", "git-cliff", "ripgrep", "perl", "python3"]
