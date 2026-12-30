@@ -47,7 +47,7 @@ brew update
 {{ end -}}
 
 # upgrade all packages, incl. dependencies
-brew upgrade
+brew upgrade --yes
 
 # install
 chezmoi execute-template < "{{ .chezmoi.sourceDir }}/Brewfile.tmpl" > "{{ .chezmoi.sourceDir }}/Brewfile.debug"
